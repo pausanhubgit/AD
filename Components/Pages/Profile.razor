@@ -1,0 +1,15 @@
+@page "/profile"
+<div class="card">
+<img src=@photoPath alt="student photo"/>
+<h3>Student Name: @studentName</h3>
+<p>Course Name: @courseName</p>
+<p>Batch Year: @batch</p>
+</div>
+
+
+@code {
+    string photoPath = "https://oyster.ignimgs.com/wordpress/stg.ign.com/2017/11/Spike.jpg";
+    string studentName = "Spike Spiegel";
+    string courseName = ".NET MAUI Hybrid Training";
+    string batch = "2025";
+}

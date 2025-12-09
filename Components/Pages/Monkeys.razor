@@ -1,0 +1,62 @@
+@page "/monkeys"
+
+@if (monkeys == null || monkeys.Count == 0) 
+{
+    <p><em>No Monkeys Found...</em></p>
+}
+else 
+{
+    <div class="grid">
+        @foreach (Monkey monkey in monkeys) 
+        {
+            <div class="card">
+            <img src="@monkey.Image" alt=@monkey.Name />
+            <h3>Name: @monkey.Name</h3>
+            <p>Location: @monkey.Location</p>
+            </div>
+        }   
+    </div>
+}
+
+@code {
+  
+    List<Monkey> monkeys;
+    
+   protected override async Task OnInitializedAsync()
+    {
+
+ // Simulate asynchronous loading to demonstrate a loading indicator
+        await Task.Delay(500);
+        try 
+        {
+            monkeys = new List<Monkey>  
+            {
+                new Monkey("Baboon", "Africa & Asia", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"),
+                new Monkey("Capuchin Monkey", "Central & South America", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"),
+                new Monkey("Blue Monkey", "Central and East Africa", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg")
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Failed to load monkeys: {ex.Message}");
+        }
+    }
+
+    
+    @* Monkey class *@
+public class Monkey
+{
+    public string Name { get; set; }
+    public string Location { get; set; }
+    public string Image { get; set; }
+
+    public Monkey(string name, string location, string image)
+    {
+        Name = name;
+        Location = location;
+        Image = image;
+    }
+}
+
+  
+}
